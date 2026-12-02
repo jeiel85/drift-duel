@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildTrack } from '../src/game/track.js';
+import { gridPosition, PAD_LENGTH } from '../src/game/race.js';
 import { TRACKS } from '../src/game/tracks.js';
 
 describe.each(TRACKS)('track $id', (def) => {
@@ -38,6 +39,22 @@ describe.each(TRACKS)('track $id', (def) => {
       expect(s).toBeLessThan(t.length);
       // A pad kick lasts ~1 s plus ~1 s to bleed back: keep ~150 m free of real bends.
       expect(t.maxCurvature(s, s + 150)).toBeLessThan(1 / 100);
+    }
+  });
+
+  it('keeps dash pads off the starting grid', () => {
+    // A pad under a grid slot (or the car's length around it) would fire or not
+    // depending on where the car sits at "GO"; keep a clear gap on both sides.
+    const CAR_HALF = 2.5; // m, a little over half a car's length
+    for (const slot of [0, 1]) {
+      const g = gridPosition(t, slot);
+      const gs = t.nearest(g.x, g.z).s;
+      for (const pad of t.pads) {
+        // Signed distance from the grid slot to the pad's start, wrapped to (-L/2, L/2].
+        const d = t.wrapS(pad - gs + t.length / 2) - t.length / 2;
+        const clear = d > CAR_HALF || d + PAD_LENGTH < -CAR_HALF;
+        expect(clear, `pad at ${pad} m overlaps grid slot ${slot} at ${gs.toFixed(1)} m`).toBe(true);
+      }
     }
   });
 
