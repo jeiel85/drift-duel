@@ -1,4 +1,4 @@
-import { expect, game, playerCar, sleep, startRace, test, touchSession } from './fixtures.js';
+import { expect, game, playerCar, raceSeconds, startRace, test, touchSession } from './fixtures.js';
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'mobile', 'touch flow'));
 
@@ -52,7 +52,7 @@ test('tap steers a little, hold steers fully, both halves brake', async ({ page 
     { x: 60, y: 600, id: 1 },
     { x: 330, y: 600, id: 2 },
   ]);
-  await sleep(700);
+  await raceSeconds(page, 0.7);
   await touch('touchEnd', []);
   expect((await playerCar(page)).forwardSpeed).toBeLessThan(before - 5);
 });
@@ -67,7 +67,7 @@ test('swipe up fires nitro until tapped off; an empty tank does nothing', async 
   await touch('touchMove', [{ x: 300, y: 600, id: 1 }]);
   await touch('touchMove', [{ x: 300, y: 560, id: 1 }]);
   await touch('touchEnd', []);
-  await sleep(400);
+  await raceSeconds(page, 0.4);
   expect((await playerCar(page)).boosting).toBe(true); // still on after the finger lifted
 
   await page.locator('#btn-nitro').tap();
@@ -75,7 +75,7 @@ test('swipe up fires nitro until tapped off; an empty tank does nothing', async 
 
   await game(page, () => (window.__driftDuel.session.player.car.nitro = 0.05));
   await page.locator('#btn-nitro').tap();
-  await sleep(300);
+  await raceSeconds(page, 0.3);
   expect((await playerCar(page)).boosting).toBe(false);
 });
 
