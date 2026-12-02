@@ -40,4 +40,13 @@ export async function touchSession(page) {
   return (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
 }
 
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/**
+ * Wait until the race clock has advanced by `seconds` of game time. Use this, not a
+ * wall-clock sleep: on CI's software renderer a frame can take longer than the
+ * game's 0.1 s step cap, so real time runs ahead of game time.
+ */
+export async function waitGameTime(page, seconds) {
+  const raceTime = () => page.evaluate(() => window.__driftDuel.session.raceTime);
+  const until = (await raceTime()) + seconds;
+  await expect.poll(raceTime, { timeout: 20_000 }).toBeGreaterThanOrEqual(until);
+}

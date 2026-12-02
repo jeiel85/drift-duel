@@ -38,3 +38,19 @@ test('full race: countdown, drift, pause, nitro, finish, results and save', asyn
   await expect(page.locator('#menu')).toBeVisible();
   await expect(page.locator('#track-list')).toContainText('베스트');
 });
+
+test('turning on "reduce motion" mid-race stops the boost rush lines at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await startRace(page);
+  await game(page, () => (window.__driftDuel.session.player.car.nitro = 1));
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await playerCar(page)).boosting).toBe(true);
+  await expect(page.locator('#speed-fx')).toBeVisible();
+
+  await game(page, () => (window.__driftDuel.session.player.car.nitro = 1)); // keep the boost going
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Hidden by the setting change itself, not by the boost running out (that takes ~2 s of game time).
+  await expect(page.locator('#speed-fx')).toBeHidden({ timeout: 2_000 });
+  expect((await playerCar(page)).boosting).toBe(true); // still boosting, just without the overlay
+  await page.keyboard.up('Space');
+});
