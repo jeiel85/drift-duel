@@ -18,8 +18,8 @@
     "build:itch": "vite build --mode itch --outDir dist-itch && node scripts/app-index.mjs dist-itch",
     "pack:itch": "npm run build:itch && node scripts/pack-itch.mjs",
     "android:sync": "npm run build:app && cap sync android",
-    "android:apk": "npm run android:sync && cd android && gradlew assembleRelease bundleRelease",
-    "android:apk:debug": "npm run android:sync && cd android && gradlew assembleDebug",
+    "android:apk": "npm run android:sync && node scripts/gradlew.mjs assembleRelease bundleRelease",
+    "android:apk:debug": "npm run android:sync && node scripts/gradlew.mjs assembleDebug",
     "test:e2e": "playwright test"
   },
   "dependencies": {
