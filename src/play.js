@@ -268,7 +268,12 @@ const camLook = new THREE.Vector3();
 let snapCamera = true;
 
 // Players who ask the OS for less motion get no speed rumble or wind streaks.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Followed live: the setting can be switched on mid-race.
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = motionQuery.matches;
+motionQuery.addEventListener?.('change', (e) => {
+  reducedMotion = e.matches;
+});
 
 function updateCamera(car, dt, time) {
   const vdir = car.speed > 3 ? Math.atan2(car.vz, car.vx) : car.heading;

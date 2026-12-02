@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { gridPosition, PAD_LENGTH } from '../src/game/race.js';
 import { buildTrack } from '../src/game/track.js';
 import { TRACKS } from '../src/game/tracks.js';
 
@@ -39,6 +40,17 @@ describe.each(TRACKS)('track $id', (def) => {
       // A pad kick lasts ~1 s plus ~1 s to bleed back: keep ~150 m free of real bends.
       expect(t.maxCurvature(s, s + 150)).toBeLessThan(1 / 100);
     }
+  });
+
+  it('keeps dash pads off the starting grid', () => {
+    // Both cars start behind the line (race.js gridPosition). A pad between the rear slot and the
+    // line would kick a car before or right at GO; pads are placed by hand, so check every track.
+    const slots = [0, 1].map((slot) => {
+      const g = gridPosition(t, slot);
+      return t.nearest(g.x, g.z).s;
+    });
+    const gridStart = Math.min(...slots) - 3; // the rear car's tail (a car is ~5 m long)
+    for (const s of t.pads) expect(s + PAD_LENGTH, `pad at ${s} m`).toBeLessThanOrEqual(gridStart);
   });
 
   it('nearest() recovers arc length and signed lateral offset', () => {

@@ -38,3 +38,18 @@ test('full race: countdown, drift, pause, nitro, finish, results and save', asyn
   await expect(page.locator('#menu')).toBeVisible();
   await expect(page.locator('#track-list')).toContainText('베스트');
 });
+
+test('turning on reduced motion mid-race stops the boost rush lines', async ({ page }) => {
+  await startRace(page);
+  await game(page, () => (window.__driftDuel.session.player.car.nitro = 1));
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await playerCar(page)).boosting).toBe(true);
+  await expect(page.locator('#speed-fx')).toBeVisible();
+
+  // The OS setting changes while the boost is still running.
+  await game(page, () => (window.__driftDuel.session.player.car.nitro = 1));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('#speed-fx')).toBeHidden();
+  expect((await playerCar(page)).boosting).toBe(true);
+  await page.keyboard.up('Space');
+});
