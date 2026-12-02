@@ -8,6 +8,7 @@ import { createInput } from './game/input.js';
 import { damp, wrapAngle } from './game/math.js';
 import { createCar, kick, NITRO_MIN } from './game/physics.js';
 import { createEntrant, gridPosition, judgeStart, rank, START_KICK, stepEntrant } from './game/race.js';
+import { createQualityGovernor } from './game/quality.js';
 import { isUnlocked, loadSave, recordResult, writeSave } from './game/storage.js';
 import { buildTrack } from './game/track.js';
 import { TRACKS } from './game/tracks.js';
@@ -54,30 +55,26 @@ document.body.classList.toggle('native', isNative());
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // Adaptive quality: phones start at a lower pixel ratio, and if the frame rate
-// stays low the game steps down (resolution, then shadows) instead of stuttering.
+// stays low the game steps down (resolution, then shadows and a lighter boost
+// overlay) instead of stuttering; it steps back up once frames are fast again.
 const QUALITY = [
-  { ratio: Math.min(window.devicePixelRatio, coarse ? 1.5 : 2), shadows: true },
-  { ratio: Math.min(window.devicePixelRatio, 1), shadows: true },
-  { ratio: Math.min(window.devicePixelRatio, 0.75), shadows: false },
+  { ratio: Math.min(window.devicePixelRatio, coarse ? 1.5 : 2), shadows: true, overlay: 1 },
+  { ratio: Math.min(window.devicePixelRatio, 1), shadows: true, overlay: 1 },
+  { ratio: Math.min(window.devicePixelRatio, 0.75), shadows: false, overlay: 0.5 },
 ];
+const qualityGovernor = createQualityGovernor(QUALITY.length);
 let quality = 0;
-const perf = { time: 0, frames: 0 };
 function applyQuality() {
   renderer.setPixelRatio(QUALITY[quality].ratio);
   resize();
   session?.world.setShadows(QUALITY[quality].shadows);
+  speedOverlay.setDetail(QUALITY[quality].overlay);
 }
 function watchPerformance(dt) {
-  perf.time += dt;
-  perf.frames++;
-  if (perf.time < 2.5) return;
-  const avg = perf.time / perf.frames;
-  perf.time = 0;
-  perf.frames = 0;
-  if (avg > 1 / 40 && quality < QUALITY.length - 1) {
-    quality++;
-    applyQuality();
-  }
+  const next = qualityGovernor.sample(dt);
+  if (next === null) return;
+  quality = next;
+  applyQuality();
 }
 
 function resize() {
@@ -267,8 +264,17 @@ const camPos = new THREE.Vector3();
 const camLook = new THREE.Vector3();
 let snapCamera = true;
 
-// Players who ask the OS for less motion get no speed rumble or wind streaks.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Players who ask the OS for less motion get no speed rumble, wind streaks or rush
+// lines. Followed live, so turning the setting on mid-race takes effect at once.
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = reducedMotionQuery.matches;
+reducedMotionQuery.addEventListener?.('change', (e) => {
+  reducedMotion = e.matches;
+  if (reducedMotion) {
+    speedLines.clear();
+    speedOverlay.clear();
+  }
+});
 
 function updateCamera(car, dt, time) {
   const vdir = car.speed > 3 ? Math.atan2(car.vz, car.vx) : car.heading;
