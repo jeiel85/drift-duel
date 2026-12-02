@@ -118,6 +118,8 @@ npm run android:apk         # dist-app 빌드 → cap sync → 서명된 assembl
 npm run android:apk:debug   # 서명 정보 없이 디버그 APK만
 ```
 
+두 스크립트는 Windows(cmd)에서 `.\gradlew`로 래퍼를 경로로 불러요. macOS·Linux에서는 `npm run android:sync` 뒤 `cd android && ./gradlew assembleDebug`처럼 직접 실행하세요.
+
 결과물은 `android/app/build/outputs/apk/release/app-release.apk`와 `android/app/build/outputs/bundle/release/app-release.aab`예요.
 Android Studio로 열려면 `npx cap open android`를 실행하세요.
 
