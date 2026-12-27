@@ -59,5 +59,4 @@ Phone: press the left or right half of the screen to steer (a quick tap nudges, 
 Keyboard: ← → / A D steer · hold Space or Shift for nitro · ↓ / S brake/reverse · ↑ / W / Space just before GO for the start boost · P / Esc pause
 
 Also on the web and as an Android APK: https://jeiel85.github.io/drift-duel/
-Source code (MIT): https://github.com/jeiel85/drift-duel
 ```
