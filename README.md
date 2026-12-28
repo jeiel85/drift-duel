@@ -5,7 +5,6 @@
 
 [![Test & deploy](https://github.com/jeiel85/drift-duel/actions/workflows/deploy.yml/badge.svg)](https://github.com/jeiel85/drift-duel/actions/workflows/deploy.yml)
 [![Android APK](https://github.com/jeiel85/drift-duel/actions/workflows/android.yml/badge.svg)](https://github.com/jeiel85/drift-duel/actions/workflows/android.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 - 🌐 **소개 페이지 + 라이브 데모:** https://jeiel85.github.io/drift-duel/
 - 🎮 **바로 플레이:** https://jeiel85.github.io/drift-duel/play.html
@@ -207,4 +206,4 @@ three.js는 별도 청크로 분리돼 있어서, 게임 코드가 바뀌어도 
 
 ## 라이선스
 
-[MIT](LICENSE). 모바일 드리프트 레이싱 장르에서 영감을 받은 개인 프로젝트이며, 특정 상용 게임과는 관련이 없어요.
+모든 권리 보유(All rights reserved)예요. 2026-12-28 이전 버전은 MIT 라이선스로 공개했고, 그 버전에는 그 조건이 그대로 적용돼요. 자세한 내용은 [LICENSE](LICENSE)에 있어요. 모바일 드리프트 레이싱 장르에서 영감을 받은 개인 프로젝트이며, 특정 상용 게임과는 관련이 없어요.

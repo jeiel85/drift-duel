@@ -1,21 +1,32 @@
-MIT License
+Drift Duel
+Copyright (c) 2026 jeiel85. All rights reserved.
 
-Copyright (c) 2026 jeiel85
+이 저장소의 코드, 그림, 게임 속 글, 소리, 게임 이름의 권리는 저작권자에게 있습니다.
+저작권자의 서면 허락 없이 복제, 수정, 배포, 공중 송신, 판매하거나 다른 앱·사이트·스토어에
+다시 올릴 수 없습니다. 공식 배포판을 하는 모습을 담은 스크린샷·영상·방송·리뷰는
+수익 창출을 포함해 올려도 됩니다.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+이전 버전
+커밋 d2e3fc1(2026-12-28)까지는 MIT 라이선스로 공개했습니다. 그 커밋까지 들어 있던 부분은
+그 커밋의 LICENSE를 따르며, 그때 준 허락은 바뀌지 않습니다. 그 뒤에 더하거나 고친
+부분은 위의 모든 권리 보유 조건을 따릅니다.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+제3자 구성 요소
+제3자 구성 요소는 각각의 라이선스를 따르며, 이 파일은 그 조건을 바꾸지 않습니다.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+----------------------------------------------------------------------
+
+All rights reserved. No part of this repository (code, art, in-game text, audio, or the
+game name) may be copied, modified, distributed, sold, or republished without prior
+written permission from the copyright holder. Screenshots, videos, streams, and reviews
+of the official releases are allowed, including monetized ones.
+
+Everything up to commit d2e3fc1 (2026-12-28) was released under the MIT License. That material
+remains available under the LICENSE file in that commit, and permissions already granted
+are not revoked. Anything added or changed afterwards is subject to the terms above.
+
+Third-party components remain under their own licenses.
+
+THE SOFTWARE AND CONTENT ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE OR CONTENT.

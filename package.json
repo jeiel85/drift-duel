@@ -4,7 +4,7 @@
   "private": true,
   "description": "Mobile-friendly 3D drift racing duel that runs in the browser",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "jeiel85",
   "engines": {
     "node": ">=22.12"
